@@ -1,0 +1,9 @@
+{
+  "id": "master-template-v2",
+  "name": "Master Template V2",
+  "version": "1.0.0",
+  "author": "Your Name Here",
+  "description": "A fully-featured plugin template for Atacama. Use this as a starting point to build your own plugins with URL interception, settings UI, and system integration.",
+  "icon": "icon.svg",
+  "settingsUI": "settings.html"
+}

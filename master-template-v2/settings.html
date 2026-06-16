@@ -1,0 +1,452 @@
+<div class="flex flex-col h-full absolute inset-0">
+    <div id="settings-content" class="flex-1 w-full overflow-y-auto pb-20 relative">
+        <!-- MENU 1 TAB -->
+        <div id="tab-menu1"
+            class="flex flex-col w-full max-w-xl mx-auto gap-8 rounded-3xl border border-surface-200 bg-white/40 p-8 backdrop-blur-2xl dark:border-white/5 dark:bg-surface-900/40 mt-8 mb-8">
+            <h2 class="text-xl font-bold tracking-tight text-surface-900 dark:text-surface-100 px-1 mb-2">Menu 1
+                Settings</h2>
+
+            <!-- URL Copy Card -->
+            <div
+                class="flex items-center justify-between gap-4 rounded-2xl border border-surface-200 bg-white/50 backdrop-blur-sm p-4 dark:border-white/5 dark:bg-surface-900/50 transition-colors">
+                <div class="flex flex-col pr-4 overflow-hidden">
+                    <span class="text-sm font-medium text-surface-700 dark:text-surface-300">Dummy URL Copy</span>
+                    <p class="text-xs text-primary-500 font-mono mt-1 truncate">https://www.example.com</p>
+                </div>
+                <button type="button" id="btn-copy-url"
+                    class="relative inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors duration-200 ease-in-out bg-surface-200 hover:bg-surface-300 dark:bg-surface-800 dark:hover:bg-surface-700 focus:outline-none px-3 text-xs font-semibold text-surface-700 dark:text-surface-300">
+                    Copy
+                </button>
+            </div>
+
+            <!-- Dummy Switch 1 -->
+            <div
+                class="flex items-center justify-between gap-4 rounded-2xl border border-surface-200 bg-white/50 backdrop-blur-sm p-4 dark:border-white/5 dark:bg-surface-900/50 transition-colors">
+                <div class="flex flex-col pr-4">
+                    <span class="text-sm font-medium text-surface-700 dark:text-surface-300">Dummy Switch 1</span>
+                    <p class="text-xs text-surface-500 dark:text-surface-400 mt-1 leading-relaxed">This is a placeholder
+                        toggle. Replace with your own label and description.</p>
+                </div>
+                <button type="button" id="input-dummy1"
+                    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out bg-surface-200 dark:bg-surface-800 focus:outline-none">
+                    <span id="toggle-knob-dummy1"
+                        class="inline-block h-5 w-5 transform rounded-full bg-white ring-0 transition duration-200 ease-in-out translate-x-0.5 dark:bg-surface-400"></span>
+                </button>
+            </div>
+
+            <!-- Dummy Dropdown 1 (API Component) -->
+            <div
+                class="flex flex-col gap-2 rounded-2xl border border-surface-200 bg-white/50 backdrop-blur-sm p-4 dark:border-white/5 dark:bg-surface-900/50 transition-colors">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Dummy Dropdown 1</label>
+                <p class="text-xs text-surface-600 dark:text-surface-400 mb-2 leading-relaxed">This is a placeholder
+                    dropdown. Replace options with your own values.</p>
+                <div id="input-dropdown-1"></div>
+            </div>
+
+            <!-- Dummy Number Input 1 (API Component) -->
+            <div
+                class="flex flex-col gap-2 rounded-2xl border border-surface-200 bg-white/50 backdrop-blur-sm p-4 dark:border-white/5 dark:bg-surface-900/50 transition-colors">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Dummy Number Input 1</label>
+                <p class="text-xs text-surface-600 dark:text-surface-400 mb-2 leading-relaxed">This is a placeholder
+                    number input. Replace min/max with your own range.</p>
+                <div id="input-number-1"></div>
+            </div>
+        </div>
+
+        <!-- MENU 2 TAB -->
+        <div id="tab-menu2"
+            class="flex flex-col w-full max-w-xl mx-auto gap-8 rounded-3xl border border-surface-200 bg-white/40 p-8 backdrop-blur-2xl dark:border-white/5 dark:bg-surface-900/40 mt-8 mb-8"
+            style="display: none;">
+            <h2 class="text-xl font-bold tracking-tight text-surface-900 dark:text-surface-100 px-1 mb-2">Menu 2
+                Settings</h2>
+
+            <!-- System Hardware (Same as yt-dlp-win) -->
+            <div
+                class="bg-primary-50 dark:bg-primary-900/10 border border-primary-100 dark:border-primary-900/30 rounded-2xl p-5 flex flex-col gap-3 shadow-sm mb-2">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-primary-500">System Hardware</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="md:col-span-2">
+                        <p class="text-[10px] uppercase font-bold text-surface-400 tracking-wider">GPU / Video
+                            Controller</p>
+                        <p id="hw-gpu" class="text-sm font-semibold text-surface-900 dark:text-surface-100 truncate">
+                            Detecting...</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-[10px] uppercase font-bold text-surface-400 tracking-wider">CPU / Processor</p>
+                        <p id="hw-cpu" class="text-sm font-semibold text-surface-900 dark:text-surface-100 truncate">
+                            Detecting...</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase font-bold text-surface-400 tracking-wider">Detected VRAM</p>
+                        <p id="hw-vram" class="text-sm font-semibold text-surface-900 dark:text-surface-100">...</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase font-bold text-surface-400 tracking-wider">System RAM</p>
+                        <p id="hw-ram" class="text-sm font-semibold text-surface-900 dark:text-surface-100">...</p>
+                    </div>
+                    <div class="md:col-span-2 border-t border-primary-200 dark:border-primary-800/50 pt-2 mt-1">
+                        <p class="text-[10px] uppercase font-bold text-surface-400 tracking-wider">Local Storage
+                            Capacity</p>
+                        <p id="hw-storage" class="text-sm font-semibold text-surface-900 dark:text-surface-100">...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dummy Switch 2 -->
+            <div
+                class="flex items-center justify-between gap-4 rounded-2xl border border-surface-200 bg-white/50 backdrop-blur-sm p-4 dark:border-white/5 dark:bg-surface-900/50 transition-colors">
+                <div class="flex flex-col pr-4">
+                    <span class="text-sm font-medium text-surface-700 dark:text-surface-300">Dummy Switch 2</span>
+                    <p class="text-xs text-surface-500 dark:text-surface-400 mt-1 leading-relaxed">This is a placeholder
+                        toggle. Replace with your own label and description.</p>
+                </div>
+                <button type="button" id="input-dummy2"
+                    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out bg-surface-200 dark:bg-surface-800 focus:outline-none">
+                    <span id="toggle-knob-dummy2"
+                        class="inline-block h-5 w-5 transform rounded-full bg-white ring-0 transition duration-200 ease-in-out translate-x-0.5 dark:bg-surface-400"></span>
+                </button>
+            </div>
+
+            <!-- Dummy Dropdown 2 (API Component) -->
+            <div
+                class="flex flex-col gap-2 rounded-2xl border border-surface-200 bg-white/50 backdrop-blur-sm p-4 dark:border-white/5 dark:bg-surface-900/50 transition-colors">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Dummy Dropdown 2</label>
+                <p class="text-xs text-surface-600 dark:text-surface-400 mb-2 leading-relaxed">This is a placeholder
+                    dropdown. Replace options with your own values.</p>
+                <div id="input-dropdown-2"></div>
+            </div>
+
+            <!-- Dummy Number Input 2 (API Component) -->
+            <div
+                class="flex flex-col gap-2 rounded-2xl border border-surface-200 bg-white/50 backdrop-blur-sm p-4 dark:border-white/5 dark:bg-surface-900/50 transition-colors">
+                <label class="text-sm font-medium text-surface-700 dark:text-surface-300">Dummy Number Input 2</label>
+                <p class="text-xs text-surface-600 dark:text-surface-400 mb-2 leading-relaxed">This is a placeholder
+                    number input. Replace min/max with your own range.</p>
+                <div id="input-number-2"></div>
+            </div>
+        </div>
+
+        <!-- ABOUT TAB -->
+        <div id="tab-about"
+            class="flex flex-col w-full max-w-xl mx-auto gap-8 rounded-3xl border border-surface-200 bg-white/40 p-8 backdrop-blur-2xl dark:border-white/5 dark:bg-surface-900/40 mt-8 mb-8"
+            style="display: none;">
+            <h2 class="text-xl font-bold tracking-tight text-surface-900 dark:text-surface-100 px-1 mb-2">About Plugin
+            </h2>
+            <div class="flex flex-col items-center justify-center p-6 text-center">
+                <div id="about-icon-container" class="w-24 h-24 mb-4 p-4 rounded-3xl shadow-xl border border-surface-200 dark:border-white/10 bg-surface-100 dark:bg-surface-800 flex items-center justify-center" style="display: none;"></div>
+                <h2 id="about-name" class="text-2xl font-bold tracking-tight text-surface-900 dark:text-surface-100">
+                    Plugin Name</h2>
+                <p id="about-version" class="text-sm font-semibold text-primary-500 mt-1">Version 1.0.0</p>
+                <p id="about-description"
+                    class="text-sm text-surface-600 dark:text-surface-400 mt-4 leading-relaxed max-w-md">Plugin
+                    Description</p>
+            </div>
+
+            <div
+                class="bg-white dark:bg-surface-900 border border-surface-200 dark:border-white/10 rounded-2xl p-6 flex flex-col gap-6 shadow-sm">
+                <!-- Developer Info -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-surface-400 mb-1">Developer / Author
+                    </h3>
+                    <p id="about-author" class="text-sm font-medium text-surface-900 dark:text-surface-100">Author Name
+                    </p>
+                </div>
+
+                <!-- Core Technology Credits -->
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-surface-400 mb-2">Core Technology
+                        Credits</h3>
+                    <div class="flex flex-col gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-surface-900 dark:text-surface-100">Placeholder Library
+                                A</span>
+                            <a href="#"
+                                onclick="event.preventDefault(); window.AtacamaAPI.system.openUrl('https://example.com')"
+                                class="text-xs font-semibold text-primary-500 hover:text-primary-600 transition-colors">GitHub</a>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-surface-900 dark:text-surface-100">Placeholder Library
+                                B</span>
+                            <a href="#"
+                                onclick="event.preventDefault(); window.AtacamaAPI.system.openUrl('https://example.com')"
+                                class="text-xs font-semibold text-primary-500 hover:text-primary-600 transition-colors">Website</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Explanation -->
+                <div class="border-t border-surface-200 dark:border-white/10 pt-4">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-surface-400 mb-2">About This Plugin</h3>
+                    <p class="text-xs text-surface-600 dark:text-surface-400 leading-relaxed">
+                        This is a <b>Master Template Plugin</b> designed to serve as a starting point for Atacama plugin
+                        development. It demonstrates URL interception, settings UI with toggles, dropdowns, and number
+                        inputs, system information display, and the About page pattern. Replace all placeholder content
+                        with your own logic.
+                    </p>
+                </div>
+
+                <!-- Plugin Source Page Link -->
+                <div class="mt-2">
+                    <button
+                        onclick="window.AtacamaAPI.system.openUrl('https://github.com/valleriankondengis/atacama-plugins')"
+                        class="flex items-center justify-center w-full rounded-xl px-4 py-3 text-sm font-bold bg-surface-100 text-surface-700 dark:bg-surface-800 dark:text-surface-300 hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors cursor-pointer text-center border-none">
+                        Visit Plugin Webpage
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save Button Container -->
+    <div class="absolute bottom-[4.5rem] right-6 z-40 pointer-events-none">
+        <button id="btn-save"
+            class="pointer-events-auto rounded-2xl px-6 py-3 text-sm font-medium bg-primary-500 text-primary-foreground transition-all hover:bg-primary-600 active:scale-95 shadow-[0_8px_16px_rgba(0,0,0,0.15)] dark:shadow-[0_8px_16px_rgba(0,0,0,0.4)] border border-white/10 cursor-pointer">
+            Save
+        </button>
+    </div>
+
+    <!-- Bottom Navigation Bar (Magisk/KernelSU Style) -->
+    <div
+        class="shrink-0 h-16 w-full bg-white/90 dark:bg-surface-900/90 backdrop-blur-xl border-t border-surface-200 dark:border-white/10 flex justify-around items-center px-2 z-50 absolute bottom-0">
+        <button id="nav-menu1"
+            class="flex flex-col items-center justify-center w-full h-full text-primary-500 transition-colors cursor-pointer">
+            <span class="text-xs font-bold tracking-widest">MENU 1</span>
+        </button>
+        <button id="nav-menu2"
+            class="flex flex-col items-center justify-center w-full h-full text-surface-400 dark:text-surface-500 hover:text-surface-600 dark:hover:text-surface-300 transition-colors cursor-pointer">
+            <span class="text-xs font-bold tracking-widest">MENU 2</span>
+        </button>
+        <button id="nav-about"
+            class="flex flex-col items-center justify-center w-full h-full text-surface-400 dark:text-surface-500 hover:text-surface-600 dark:hover:text-surface-300 transition-colors cursor-pointer">
+            <span class="text-xs font-bold tracking-widest">ABOUT</span>
+        </button>
+    </div>
+</div>
+
+<script>
+    (async function () {
+        const PLUGIN_ID = 'master-template-v2';
+
+        if (!window.AtacamaAPI) {
+            console.error("AtacamaAPI is not available");
+            return;
+        }
+
+        const btnSave = document.getElementById('btn-save');
+        const btnCopyUrl = document.getElementById('btn-copy-url');
+
+        // Setup Copy URL Button
+        btnCopyUrl.addEventListener('click', () => {
+            navigator.clipboard.writeText("https://www.example.com");
+            const oldText = btnCopyUrl.innerText;
+            btnCopyUrl.innerText = "Copied!";
+            setTimeout(() => btnCopyUrl.innerText = oldText, 2000);
+        });
+
+        // Values
+        let dropdown1Value = 'opt_a';
+        let number1Value = 10;
+        let dropdown2Value = 'opt_x';
+        let number2Value = 30;
+
+        // Toggles mapping
+        const toggles = {
+            dummy1: { btn: document.getElementById('input-dummy1'), knob: document.getElementById('toggle-knob-dummy1'), checked: false },
+            dummy2: { btn: document.getElementById('input-dummy2'), knob: document.getElementById('toggle-knob-dummy2'), checked: false }
+        };
+
+        function updateToggleUI(key, isChecked) {
+            toggles[key].checked = isChecked;
+            const { btn, knob } = toggles[key];
+            if (isChecked) {
+                btn.classList.remove('bg-surface-200', 'dark:bg-surface-800');
+                btn.classList.add('bg-primary-500');
+                knob.classList.remove('translate-x-0.5', 'dark:bg-surface-400');
+                knob.classList.add('translate-x-5.5', 'dark:bg-surface-900');
+            } else {
+                btn.classList.remove('bg-primary-500');
+                btn.classList.add('bg-surface-200', 'dark:bg-surface-800');
+                knob.classList.remove('translate-x-5.5', 'dark:bg-surface-900');
+                knob.classList.add('translate-x-0.5', 'dark:bg-surface-400');
+            }
+        }
+
+        Object.keys(toggles).forEach(key => {
+            toggles[key].btn.addEventListener('click', () => {
+                updateToggleUI(key, !toggles[key].checked);
+            });
+        });
+
+        // Tabs Logic
+        const tabs = {
+            menu1: { btn: document.getElementById('nav-menu1'), content: document.getElementById('tab-menu1') },
+            menu2: { btn: document.getElementById('nav-menu2'), content: document.getElementById('tab-menu2') },
+            about: { btn: document.getElementById('nav-about'), content: document.getElementById('tab-about') }
+        };
+
+        function switchTab(activeKey) {
+            Object.keys(tabs).forEach(key => {
+                const isActive = key === activeKey;
+                tabs[key].content.style.display = isActive ? 'flex' : 'none';
+                if (isActive) {
+                    tabs[key].btn.classList.add('text-primary-500');
+                    tabs[key].btn.classList.remove('text-surface-400', 'dark:text-surface-500');
+                } else {
+                    tabs[key].btn.classList.remove('text-primary-500');
+                    tabs[key].btn.classList.add('text-surface-400', 'dark:text-surface-500');
+                }
+            });
+        }
+
+        tabs.menu1.btn.addEventListener('click', () => switchTab('menu1'));
+        tabs.menu2.btn.addEventListener('click', () => switchTab('menu2'));
+        tabs.about.btn.addEventListener('click', () => switchTab('about'));
+
+        // Load Manifest Info dynamically
+        try {
+            const manifest = await window.AtacamaAPI.system.readPluginManifest(PLUGIN_ID);
+            if (manifest) {
+                if (manifest.name) document.getElementById('about-name').innerText = manifest.name;
+                if (manifest.version) document.getElementById('about-version').innerText = 'Version ' + manifest.version;
+                if (manifest.author) document.getElementById('about-author').innerText = manifest.author;
+                if (manifest.description) document.getElementById('about-description').innerText = manifest.description;
+
+                if (manifest.icon) {
+                    const iconContainer = document.getElementById('about-icon-container');
+                    const iconUrl = await window.AtacamaAPI.system.getPluginAssetUrl(PLUGIN_ID, manifest.icon);
+                    // Use our brilliant new API to inject SVG masks automatically!
+                    iconContainer.innerHTML = window.AtacamaAPI.ui.createIconHtml(iconUrl, 'w-full h-full text-surface-900 dark:text-surface-100');
+                    iconContainer.style.display = 'flex';
+                }
+            }
+        } catch (e) {
+            console.error("Failed to load plugin manifest:", e);
+        }
+
+        // Load Hardware Info (same as yt-dlp-win)
+        try {
+            if (window.AtacamaAPI.system.getHardwareInfo) {
+                const hw = await window.AtacamaAPI.system.getHardwareInfo();
+                document.getElementById('hw-gpu').innerText = hw.gpu || "Unknown";
+                document.getElementById('hw-cpu').innerText = hw.cpu || "Unknown";
+                document.getElementById('hw-vram').innerText = hw.vram || "Unknown";
+                document.getElementById('hw-ram').innerText = hw.ram || "Unknown";
+                document.getElementById('hw-storage').innerText = hw.storage || "Unknown";
+            } else {
+                document.getElementById('hw-gpu').innerText = "Unsupported";
+                document.getElementById('hw-cpu').innerText = "Unsupported";
+                document.getElementById('hw-vram').innerText = "-";
+                document.getElementById('hw-ram').innerText = "-";
+                document.getElementById('hw-storage').innerText = "-";
+            }
+        } catch (e) {
+            console.error("Failed to load hardware info:", e);
+        }
+
+        // Component Controllers
+        let dropdown1Ctrl;
+        let number1Ctrl;
+        let dropdown2Ctrl;
+        let number2Ctrl;
+
+        // Load Initial Config
+        async function loadConfig() {
+            try {
+                const config = await window.AtacamaAPI.system.readPluginConfig(PLUGIN_ID) || {};
+
+                number1Value = config.number1 !== undefined ? config.number1 : 10;
+                number2Value = config.number2 !== undefined ? config.number2 : 30;
+                dropdown1Value = config.dropdown1 || 'opt_a';
+                dropdown2Value = config.dropdown2 || 'opt_x';
+
+                updateToggleUI('dummy1', !!config.dummy1);
+                updateToggleUI('dummy2', !!config.dummy2);
+
+                // Initialize Menu 1 Components
+                dropdown1Ctrl = window.AtacamaAPI.ui.createCustomDropdown(
+                    document.getElementById('input-dropdown-1'),
+                    [
+                        { value: 'opt_a', label: 'Dummy Option A' },
+                        { value: 'opt_b', label: 'Dummy Option B' },
+                        { value: 'opt_c', label: 'Dummy Option C' }
+                    ],
+                    dropdown1Value,
+                    (val) => dropdown1Value = val
+                );
+
+                number1Ctrl = window.AtacamaAPI.ui.createCustomNumberInput(
+                    document.getElementById('input-number-1'),
+                    number1Value,
+                    { min: 1, max: 100 },
+                    (val) => number1Value = val
+                );
+
+                // Initialize Menu 2 Components
+                dropdown2Ctrl = window.AtacamaAPI.ui.createCustomDropdown(
+                    document.getElementById('input-dropdown-2'),
+                    [
+                        { value: 'opt_x', label: 'Dummy Option X' },
+                        { value: 'opt_y', label: 'Dummy Option Y' },
+                        { value: 'opt_z', label: 'Dummy Option Z' }
+                    ],
+                    dropdown2Value,
+                    (val) => dropdown2Value = val
+                );
+
+                number2Ctrl = window.AtacamaAPI.ui.createCustomNumberInput(
+                    document.getElementById('input-number-2'),
+                    number2Value,
+                    { min: 5, max: 120 },
+                    (val) => number2Value = val
+                );
+
+            } catch (e) {
+                console.error("Failed to load config", e);
+            }
+        }
+
+        // Save Config
+        btnSave.addEventListener('click', async () => {
+            const saveText = btnSave.innerText;
+            btnSave.innerText = "Saving...";
+            btnSave.disabled = true;
+            btnSave.classList.add('opacity-50');
+
+            const newConfig = {
+                dropdown1: dropdown1Value,
+                number1: number1Value,
+                dropdown2: dropdown2Value,
+                number2: number2Value,
+                dummy1: toggles.dummy1.checked,
+                dummy2: toggles.dummy2.checked
+            };
+
+            try {
+                await window.AtacamaAPI.system.savePluginConfig(PLUGIN_ID, newConfig);
+
+                btnSave.innerText = "Saved!";
+                setTimeout(() => {
+                    btnSave.innerText = saveText;
+                    btnSave.disabled = false;
+                    btnSave.classList.remove('opacity-50');
+                }, 2000);
+            } catch (e) {
+                console.error("Failed to save config", e);
+                btnSave.innerText = "Error Saving";
+                btnSave.disabled = false;
+                btnSave.classList.remove('opacity-50');
+            }
+        });
+
+        // Clean up components when modal is closed
+        window.AtacamaAPI.ui.onClosePluginSettings(() => {
+            if (dropdown1Ctrl) dropdown1Ctrl.destroy();
+            if (number1Ctrl) number1Ctrl.destroy();
+            if (dropdown2Ctrl) dropdown2Ctrl.destroy();
+            if (number2Ctrl) number2Ctrl.destroy();
+        });
+
+        // Initialize
+        loadConfig();
+    })();
+</script>
